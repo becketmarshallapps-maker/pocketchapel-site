@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6737W48FT4.com.becketmarshall.holyhabits"],
+        "components": [
+          { "/": "/join*", "comment": "Group invite links open the app's Join screen" }
+        ]
+      }
+    ]
+  }
+}

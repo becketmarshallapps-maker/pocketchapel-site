@@ -1,15 +1,27 @@
 /* Pocket Chapel website (redesign, Nov 18): cream and navy with gold, like the app. */
+/* Fonts served from this site, not Google Fonts, so visiting sends nobody else your address (Dec 2).
+   Inter and Cormorant Garamond, both SIL Open Font License (fonts/OFL.txt). */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-600.woff") format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-600.woff") format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+/* --gold-text (Dec 2): gold words in light mode are darker so they're easy to read (4.5:1 contrast);
+   the lighter --gold stays for lines and dots. --muted is a little darker for the same reason. */
 :root {
-  --bg: #F9F4E8; --card: #FFFDF7; --text: #1F2A44; --muted: #6B7280; --gold: #B8922A; --gold-soft: #FBF4DF;
+  --bg: #F9F4E8; --card: #FFFDF7; --text: #1F2A44; --muted: #5F6672; --gold: #B8922A; --gold-text: #86661A; --gold-soft: #FBF4DF;
   --border: #E7E1D4; --navy: #12223F; --navy-2: #1A2E52; --on-navy: #F3EEE2; --gold-bright: #D4AF6A;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0F1830; --card: #16223F; --text: #F3EEE2; --muted: #9AA6C2; --gold: #E0B84C; --gold-soft: #22305A; --border: #2A3A60; }
+/* Dark only (Becket, Dec 2): the site is just the front door to the app, so it always uses the dark
+   look, like the share-link pages. A light mode can come back with the web version of the app. The light
+   values above stay only as the starting point for that. */
+@media all { /* dark always (Becket, Dec 2); was prefers-color-scheme: dark */
+  :root { color-scheme: dark; --bg: #0F1830; --card: #16223F; --text: #F3EEE2; --muted: #9AA6C2; --gold: #E0B84C; --gold-text: #E0B84C; --gold-soft: #22305A; --border: #2A3A60; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a { color: var(--gold-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .serif { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
 
 /* Header */
@@ -21,7 +33,7 @@ a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3
 nav { display: flex; gap: 4px; }
 nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; padding: 7px 12px; border-radius: 999px; }
 nav a:hover { color: var(--text); background: var(--gold-soft); }
-nav a.on { color: var(--gold); background: var(--gold-soft); }
+nav a.on { color: var(--gold-text); background: var(--gold-soft); }
 
 /* Home */
 .hero { background: radial-gradient(1200px 500px at 50% -10%, #24406f 0%, var(--navy) 55%, #0b1630 100%); color: var(--on-navy); text-align: center; padding: 72px 20px 84px; }
@@ -70,11 +82,11 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; margin-left: 12px; }
 details[open] summary::after { transform: rotate(-135deg); }
 .qa { padding: 0 20px 14px; }
-.qa .q { color: var(--gold); font-weight: 700; margin: 12px 0 2px; }
+.qa .q { color: var(--gold-text); font-weight: 700; margin: 12px 0 2px; }
 .qa .a { margin: 0 0 6px; }
 
 /* Email: tap to copy */
-.email { font: inherit; color: var(--gold); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.email { font: inherit; color: var(--gold-text); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .email::after { content: "⧉"; font-size: .8em; margin-left: 4px; text-decoration: none; display: inline-block; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--navy); color: var(--on-navy); border: 1px solid var(--gold-bright); padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -82,7 +94,7 @@ details[open] summary::after { transform: rotate(-135deg); }
 /* Footer */
 footer { max-width: 1040px; margin: 64px auto 0; padding: 28px 20px 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; }
 footer a { color: var(--muted); text-decoration: none; }
-footer a:hover { color: var(--gold); }
+footer a:hover { color: var(--gold-text); }
 
 @media (max-width: 560px) {
   .top-in { padding: 10px 16px; }
@@ -111,7 +123,7 @@ footer a:hover { color: var(--gold); }
           mask-image: linear-gradient(to bottom, #000 52%, transparent 78%);
 }
 /* Dark mode: the navy itself also melts into the page color at the bottom, so no edge shows. */
-@media (prefers-color-scheme: dark) {
+@media all { /* dark always (Becket, Dec 2); was prefers-color-scheme: dark */
   .hero { background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%), radial-gradient(1200px 500px at 50% -10%, #24406f 0%, var(--navy) 55%, #0b1630 100%); }
   /* Longer rays (Becket, Nov 20): in dark mode they reach past the navy, behind the cards, then fade.
      Sides and top stay clipped; only the bottom is let through. */

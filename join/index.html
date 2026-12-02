@@ -41,7 +41,7 @@ ol{margin:0;padding:0 0 0 20px;text-align:left;color:#C9D2E6;max-width:300px;fon
 <h1>You're invited to pray together</h1>
 <p>Someone invited you to their prayer group on Pocket Chapel.</p>
 <!-- The link is the main way in (Becket, Nov 30); the code is the smaller backup underneath. -->
-<a class="open" id="open" href="holyhabits://join">Open in Pocket Chapel</a>
+<a class="open" id="open" href="pocketchapel://join">Open in Pocket Chapel</a>
 <span class="or" id="or">or join with a code</span>
 <button class="code" id="code" type="button" aria-label="Invite code, tap to copy">K7Q-M2P</button>
 <span class="small" id="copied">Tap the code to copy it</span>
@@ -71,7 +71,7 @@ ol{margin:0;padding:0 0 0 20px;text-align:left;color:#C9D2E6;max-width:300px;fon
   if (raw.length === 6) {
     var shown = raw.slice(0, 3) + '-' + raw.slice(3);
     codeEl.textContent = shown;
-    openEl.href = 'holyhabits://join?code=' + raw;
+    openEl.href = 'pocketchapel://join?code=' + raw;
     codeEl.addEventListener('click', function () {
       var done = function () { document.getElementById('copied').textContent = 'Copied ' + shown; };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(shown).then(done, done); else done();
@@ -80,7 +80,7 @@ ol{margin:0;padding:0 0 0 20px;text-align:left;color:#C9D2E6;max-width:300px;fon
     codeEl.style.display = 'none';
     document.getElementById('or').style.display = 'none';
     document.getElementById('copied').textContent = 'Ask the person who invited you for their group’s invite code.';
-    openEl.href = 'holyhabits://';
+    openEl.href = 'pocketchapel://';
   }
 })();
 </script>

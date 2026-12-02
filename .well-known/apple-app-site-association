@@ -19,6 +19,10 @@
             "comment": "Shared Bible verses open that chapter"
           },
           {
+            "/": "/devotion*",
+            "comment": "Shared devotions open that devotion"
+          },
+          {
             "/": "/stack*",
             "comment": "Shared stacks open their preview"
           },

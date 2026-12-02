@@ -1,0 +1,52 @@
+/* Share-link pages (join, prayer, bible, devotion, stack) on computers (Becket, Dec 1). Phones keep the
+   simple centered page from each file's own <style>. On a computer the page becomes one wide card: the
+   words on the left and, on the right, a QR code of this same link to scan with a phone (a computer
+   can't open the app, so "Open in Pocket Chapel" is hidden there). */
+.wrap, .info { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.brand { display: flex; flex-direction: column; align-items: center; }
+.scan, .brandname { display: none; }
+
+@media (hover: hover) and (min-width: 900px) {
+  body {
+    background: radial-gradient(1200px 640px at 30% -10%, #24406f 0%, #12223F 55%, #0b1630 100%);
+    padding: 48px; position: relative; overflow-x: hidden;
+  }
+  /* The light rays from the home page, softly behind everything. */
+  body::before {
+    content: ""; position: fixed; inset: -30% -20%; pointer-events: none;
+    background:
+      linear-gradient(115deg, transparent 38%, rgba(212,175,106,.14) 41%, transparent 45%),
+      linear-gradient(115deg, transparent 48%, rgba(212,175,106,.08) 50%, transparent 53%),
+      linear-gradient(115deg, transparent 57%, rgba(212,175,106,.11) 59.5%, transparent 63%),
+      linear-gradient(115deg, transparent 24%, rgba(255,255,255,.04) 27%, transparent 31%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+  .wrap {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 64px; align-items: center;
+    width: 100%; max-width: 1000px; box-sizing: border-box; padding: 136px 68px 60px; /* the top band holds the logo and the Visit button */ text-align: left;
+    border-radius: 28px; background: #162848; border: 1px solid rgba(212,175,106,.32); z-index: 1; /* solid, so the rays stay behind it (Becket, Dec 1) */
+    box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: rise .6s ease both;
+  }
+  .info { align-items: flex-start; gap: 18px; }
+  .brand { flex-direction: row; gap: 12px; position: absolute; top: 56px; left: 68px; }
+  .logo { width: 46px; height: 46px; }
+  .brandname { display: inline; font: 700 24px/1 Georgia, "Times New Roman", serif; color: #F3EEE2; letter-spacing: .3px; }
+  h1 { font-size: 52px; line-height: 1.08; }
+  .info p { max-width: 460px; font-size: 19px; }
+  .open, .or { display: none; }       /* a computer can't open the app */
+  ol { max-width: none; font-size: 16px; padding-left: 22px; }
+  /* Visit pocketchapel.app: a gold button at the top right of the card, across from the logo (both sit in a band above the words and the QR code), so it's easy to
+     spot (Becket, Dec 1). */
+  .home { position: absolute; top: 54px; right: 68px; display: inline-flex; align-items: center; gap: 8px;
+          padding: 11px 20px; border-radius: 999px; border: 1.5px solid #E0B84C; background: rgba(224,184,76,.14);
+          color: #E0B84C; font-size: 15px; font-weight: 700; text-decoration: none; transition: background .15s, color .15s; }
+  .home::after { content: "\2192"; font-size: 17px; line-height: 1; }
+  .home:hover { background: #E0B84C; color: #12223F; }
+  .scan { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .qrbox { width: 232px; height: 232px; padding: 14px; /* the QR's own white edge is small; this padding is the rest (Becket, Dec 1) */ background: #fff; border-radius: 20px; box-shadow: 0 0 0 6px rgba(212,175,106,.22); }
+  .qrbox svg { width: 100%; height: 100%; display: block; }
+  .scan h2 { font: 600 24px/1.2 Georgia, "Times New Roman", serif; margin: 10px 0 0; }
+  .scan p { font-size: 15px; max-width: 260px; margin: 0; color: #C9D2E6; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}

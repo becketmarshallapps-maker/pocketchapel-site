@@ -32,9 +32,12 @@ p{margin:0;color:#C9D2E6;max-width:320px}
 .home{color:#E0B84C;font-size:15px}
 ol{margin:0;padding:0 0 0 20px;text-align:left;color:#C9D2E6;max-width:300px;font-size:15px}
 </style>
+<link rel="stylesheet" href="/link.css">
 </head>
 <body>
-<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="6" width="6" height="30" fill="#D4AF6A"/><rect x="40" y="13" width="20" height="6" fill="#D4AF6A"/><path fill-rule="evenodd" d="M20 92 V54 L50 30 L80 54 V92 H59 V70 C59 63 54 58 50 56 C46 58 41 63 41 70 V92 Z M54.5 45 A4.5 4.5 0 1 0 45.5 45 A4.5 4.5 0 1 0 54.5 45 Z" fill="#D4AF6A"/></svg>
+<main class="wrap">
+<div class="info">
+<div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="6" width="6" height="30" fill="#D4AF6A"/><rect x="40" y="13" width="20" height="6" fill="#D4AF6A"/><path fill-rule="evenodd" d="M20 92 V54 L50 30 L80 54 V92 H59 V70 C59 63 54 58 50 56 C46 58 41 63 41 70 V92 Z M54.5 45 A4.5 4.5 0 1 0 45.5 45 A4.5 4.5 0 1 0 54.5 45 Z" fill="#D4AF6A"/></svg><span class="brandname">Pocket Chapel</span></div>
 <h1>You're invited to pray together</h1>
 <p>Someone invited you to their prayer group on Pocket Chapel.</p>
 <!-- The link is the main way in (Becket, Nov 30); the code is the smaller backup underneath. -->
@@ -42,6 +45,7 @@ ol{margin:0;padding:0 0 0 20px;text-align:left;color:#C9D2E6;max-width:300px;fon
 <span class="or" id="or">or join with a code</span>
 <button class="code" id="code" type="button" aria-label="Invite code, tap to copy">K7Q-M2P</button>
 <span class="small" id="copied">Tap the code to copy it</span>
+<script>if (matchMedia('(hover: hover) and (min-width: 900px)').matches) document.getElementById('copied').textContent = 'Click the code to copy it';</script>
 <a class="badge" href="https://apps.apple.com/app/pocket-chapel/id6829996127"><img src="/app-store-badge.svg" alt="Download on the App Store"></a>
 <ol>
 <li>Get Pocket Chapel from the App Store.</li>
@@ -49,6 +53,15 @@ ol{margin:0;padding:0 0 0 20px;text-align:left;color:#C9D2E6;max-width:300px;fon
 <li>Enter the code above.</li>
 </ol>
 <a class="home" href="/">Visit pocketchapel.app</a>
+</div>
+<!-- Computers only (link.css): scan this link with a phone to open it there (Becket, Dec 1). -->
+<aside class="scan">
+<div class="qrbox" id="qr"></div>
+<h2>Open it on your phone</h2>
+<p>Point your phone's camera here. It opens in Pocket Chapel, or the App Store if you don't have the app yet.</p>
+</aside>
+</main>
+<script src="/qr.js"></script>
 <script>
 (function () {
   var m = /[?&]code=([A-Za-z0-9-]{6,8})/.exec(location.search);
@@ -70,6 +83,10 @@ ol{margin:0;padding:0 0 0 20px;text-align:left;color:#C9D2E6;max-width:300px;fon
     openEl.href = 'holyhabits://';
   }
 })();
+</script>
+<script>
+// The QR code is this same page's address, so scanning it opens the same thing on the phone.
+try { if (window.drawQR) drawQR(document.getElementById('qr'), location.href); } catch (e) {}
 </script>
 </body>
 </html>

@@ -2,12 +2,30 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["6737W48FT4.com.becketmarshall.holyhabits"],
+        "appIDs": [
+          "6737W48FT4.com.becketmarshall.holyhabits"
+        ],
         "components": [
-          { "/": "/join*", "comment": "Group invite links open the app's Join screen" },
-          { "/": "/prayer*", "comment": "Shared prayers open that prayer" },
-          { "/": "/bible*", "comment": "Shared Bible verses open that chapter" },
-          { "/": "/get*", "comment": "The app link opens the app when it's installed" }
+          {
+            "/": "/join*",
+            "comment": "Group invite links open the app's Join screen"
+          },
+          {
+            "/": "/prayer*",
+            "comment": "Shared prayers open that prayer"
+          },
+          {
+            "/": "/bible*",
+            "comment": "Shared Bible verses open that chapter"
+          },
+          {
+            "/": "/stack*",
+            "comment": "Shared stacks open their preview"
+          },
+          {
+            "/": "/get*",
+            "comment": "The app link opens the app when it's installed"
+          }
         ]
       }
     ]

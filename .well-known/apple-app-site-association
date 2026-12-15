@@ -27,6 +27,10 @@
             "comment": "Shared stacks open their preview"
           },
           {
+            "/": "/family*",
+            "comment": "Premium Family invites open the app's Join screen"
+          },
+          {
             "/": "/get*",
             "comment": "The app link opens the app when it's installed"
           }

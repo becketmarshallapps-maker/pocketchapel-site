@@ -1,9 +1,15 @@
 /* Pocket Chapel website (redesign, Nov 18): cream and navy with gold, like the app. */
 /* Fonts served from this site, not Google Fonts, so visiting sends nobody else your address (Dec 2).
-   Inter and Cormorant Garamond, both SIL Open Font License (fonts/OFL.txt). */
+   Inter and Merriweather, both SIL Open Font License (fonts/OFL.txt).
+   Dec 15: titles are Merriweather, the app's title font (was Cormorant Garamond). The .woff2 files are cut
+   down from assets/fonts/Merriweather_24pt-*.ttf to just the Latin letters, so they're small. */
 @font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff") format("woff"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/fonts/inter-600.woff") format("woff"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/fonts/inter-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Merriweather"; src: url("/fonts/merriweather-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Merriweather"; src: url("/fonts/merriweather-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Merriweather"; src: url("/fonts/merriweather-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+/* The name "Pocket Chapel" itself (header and the home page's big title) keeps its original Cormorant Garamond (Becket, Dec 15). */
 @font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-600.woff") format("woff"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-700.woff") format("woff"); font-weight: 700; font-display: swap; }
 /* --gold-text (Dec 2): gold words in light mode are darker so they're easy to read (4.5:1 contrast);
@@ -15,30 +21,72 @@
 /* Dark only (Becket, Dec 2): the site is just the front door to the app, so it always uses the dark
    look, like the share-link pages. A light mode can come back with the web version of the app. The light
    values above stay only as the starting point for that. */
+/* Dec 15: the app's newer, lighter indigo navy (src/constants/theme.ts, dark). Was bg 0F1830, card 16223F,
+   muted 9AA6C2, gold-soft 22305A, border 2A3A60, navy 12223F. The logo tile stays 12223F: it's the app icon. */
 @media all { /* dark always (Becket, Dec 2); was prefers-color-scheme: dark */
-  :root { color-scheme: dark; --bg: #0F1830; --card: #16223F; --text: #F3EEE2; --muted: #9AA6C2; --gold: #E0B84C; --gold-text: #E0B84C; --gold-soft: #22305A; --border: #2A3A60; }
+  :root { color-scheme: dark; --bg: #243466; --card: #2F417A; --text: #F3EEE2; --muted: #A6B1CF; --gold: #E0B84C; --gold-text: #E0B84C; --gold-soft: #464E80; --border: #44579A;
+          --navy: #1D2B57; --navy-2: #2F417A; --navy-deep: #16224A; --navy-glow: #3A4C85; --on-gold: #1C2A58; }
 }
+/* Serif titles: Merriweather, like the app. The name "Pocket Chapel" stays in Cormorant Garamond. */
+.page h1, .verse blockquote, .qr-card h2 { font-family: "Merriweather", Georgia, "Times New Roman", serif; }
+.brand span, .hero h1 { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
 a { color: var(--gold-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.serif { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+.serif { font-family: "Merriweather", Georgia, "Times New Roman", serif; }
 
 /* Header */
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .top-in { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
 .brand svg { width: 36px; height: 36px; flex: none; }
-.brand span { font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
-nav { display: flex; gap: 4px; }
-nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; padding: 7px 12px; border-radius: 999px; }
-nav a:hover { color: var(--text); background: var(--gold-soft); }
-nav a.on { color: var(--gold-text); background: var(--gold-soft); }
+.brand span { font-size: 24px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
+/* Help / Privacy / Terms (Becket, Dec 15): one liquid glass pill holding the three, like the app's glass
+   buttons (src/components/Glass.tsx: see-through fill, a shine across the top, a bright edge, soft shadow).
+   The page you're on is gold glass, like the app's picked chips. The web has no real Liquid Glass; this is
+   drawn with blur, gradients and inner light. */
+nav { display: flex; gap: 2px; padding: 4px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.05) 52%, rgba(255,255,255,.08) 100%);
+  border: 1px solid rgba(255,255,255,.20);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 1px rgba(10,16,40,.18), 0 8px 22px rgba(10,16,40,.30);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+nav a { color: rgba(243,238,226,.86); text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.2; padding: 8px 15px; border-radius: 999px;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .12s ease; }
+nav a:hover { color: var(--text); background-color: rgba(255,255,255,.11); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+nav a:active { transform: scale(.96); }
+nav a.on, nav a.on:hover { color: var(--on-gold); background-color: var(--gold);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 50%, rgba(255,255,255,0) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,240,200,.65), 0 3px 12px rgba(224,184,76,.32); }
+/* With nav.js running (Dec 15): the gold glass is one pill (.nav-pill) that slides between the buttons,
+   stretches as it goes, jiggles when pressed and can be dragged. The buttons sit on top of it. */
+nav { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+nav a { position: relative; z-index: 1; }
+.nav-pill { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; z-index: 0; border-radius: 999px; pointer-events: none;
+  opacity: 0; transition: opacity .2s ease; transform-origin: 50% 50%; will-change: transform, width;
+  background-color: var(--gold);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 50%, rgba(255,255,255,0) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,240,200,.65), 0 3px 12px rgba(224,184,76,.32); }
+.nav-pill.show { opacity: 1; }
+nav.glass-js a.on, nav.glass-js a.on:hover { background: none; box-shadow: none; }
+nav.glass-js a { -webkit-user-drag: none; }
+/* Held and dragged: the pill lifts, a little brighter, with a bigger glow. */
+nav.dragging .nav-pill { background-image: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.14) 55%, rgba(255,255,255,.04) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,245,215,.8), 0 6px 20px rgba(224,184,76,.45); }
+nav.dragging a { cursor: grabbing; }
+/* The new page fades in over the old one instead of flashing (Chrome, Edge, Safari 18.2+). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+/* Settings → Accessibility → Reduce Transparency: a plain solid pill instead. */
+@media (prefers-reduced-transparency: reduce) {
+  nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); box-shadow: none; border-color: var(--border); }
+}
 
 /* Home */
-.hero { background: radial-gradient(1200px 500px at 50% -10%, #24406f 0%, var(--navy) 55%, #0b1630 100%); color: var(--on-navy); text-align: center; padding: 72px 20px 84px; }
+.hero { background: radial-gradient(1200px 500px at 50% -10%, var(--navy-glow) 0%, var(--navy) 55%, var(--navy-deep) 100%); color: var(--on-navy); text-align: center; padding: 72px 20px 84px; }
 .hero svg { width: 132px; height: 132px; } /* bigger logo (Becket, Nov 20) */
-.hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(50px, 10vw, 86px); line-height: 1.05; margin: 18px 0 10px; font-weight: 700; }
+.hero h1 { font-size: clamp(50px, 10vw, 86px); line-height: 1.05; margin: 18px 0 10px; font-weight: 700; }
 .hero p { max-width: 540px; margin: 0 auto; font-size: 17px; text-wrap: balance; color: #C9D2E6; }
 /* Get the app (Becket, Nov 20): QR left, App Store badge and Google Play box stacked right, all one block. */
 .soon { display: inline-flex; align-items: center; gap: 16px; margin-top: 30px; }
@@ -54,18 +102,21 @@ nav a.on { color: var(--gold-text); background: var(--gold-soft); }
 /* Phones: the two buttons side by side. */
 @media (max-width: 899px), (hover: none) { .stores { flex-direction: row; flex-wrap: wrap; justify-content: center; } }
 .pill { border: 1.5px solid var(--gold-bright); color: var(--gold-bright); border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 15px; }
-.features { max-width: 1040px; margin: -44px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; position: relative; }
+.features { max-width: 1040px; margin: -44px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; position: relative; }
+/* The four boxes are only ever 4 across, 2 rows of 2, or 1 column, never 3 + 1 (Becket, Dec 15). */
+@media (min-width: 980px) { .features { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 499px) { .features { grid-template-columns: 1fr; } }
 .feature { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(18,34,63,.08); }
 .feature .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--gold-soft); color: var(--gold); display: grid; place-items: center; font-size: 20px; margin-bottom: 10px; }
 .feature h3 { margin: 0 0 4px; font-size: 18px; }
 .feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .verse { max-width: 680px; margin: 64px auto 0; padding: 0 20px; text-align: center; }
-.verse blockquote { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; line-height: 1.35; font-style: italic; }
+.verse blockquote { margin: 0; font-size: 24px; line-height: 1.5; font-style: italic; font-weight: 400; text-wrap: balance; }
 .verse cite { display: block; margin-top: 8px; color: var(--muted); font-style: normal; font-size: 15px; }
 
 /* Pages */
 .page { max-width: 760px; margin: 0 auto; padding: 48px 20px 24px; }
-.page h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(38px, 7vw, 52px); line-height: 1.1; margin: 0; }
+.page h1 { font-size: clamp(31px, 6vw, 44px); line-height: 1.18; letter-spacing: -.01em; margin: 0; font-weight: 700; text-wrap: balance; }
 .rule { width: 56px; height: 3px; background: var(--gold); border-radius: 2px; margin: 16px 0 10px; }
 .date { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
 .page h2 { font-size: 21px; margin: 40px 0 10px; padding-top: 4px; }
@@ -88,8 +139,29 @@ details[open] summary::after { transform: rotate(-135deg); }
 /* Email: tap to copy */
 .email { font: inherit; color: var(--gold-text); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .email::after { content: "⧉"; font-size: .8em; margin-left: 4px; text-decoration: none; display: inline-block; }
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--navy); color: var(--on-navy); border: 1px solid var(--gold-bright); padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* The "Copied" note (Dec 15): frosted see-through glass like the app's pop-ups (no gold outline), a gold
+   check, "Copied" with the address under it. It rises in with a small bounce and fades away. */
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 12px;
+  max-width: calc(100vw - 32px); padding: 10px 20px 10px 10px; border-radius: 999px; color: var(--on-navy); pointer-events: none;
+  background-color: rgba(44, 61, 114, .62);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 60%);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 14px 34px rgba(0,0,0,.40);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  opacity: 0; transform: translate(-50%, 16px) scale(.94);
+  transition: opacity .2s ease, transform .4s cubic-bezier(.3,.7,.4,1.25); }
+.toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.toast-ic { flex: none; width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; color: var(--on-gold);
+  background-color: var(--gold); background-image: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 50%, rgba(255,255,255,0) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,240,200,.65), 0 2px 8px rgba(224,184,76,.30); }
+.toast-ic svg { width: 14px; height: 14px; }
+.toast.plain { padding-left: 20px; }
+.toast.plain .toast-ic { display: none; }
+.toast-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.toast-tx b { font-size: 15px; font-weight: 600; }
+.toast-tx span { font-size: 13px; color: #C9D2E6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: opacity .2s ease; transform: translate(-50%, 0); } }
+@media (prefers-reduced-transparency: reduce) { .toast { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--card); } }
 
 /* Footer */
 footer { max-width: 1040px; margin: 64px auto 0; padding: 28px 20px 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; }
@@ -101,8 +173,9 @@ footer a:hover { color: var(--gold-text); }
   .brand { gap: 8px; }
   .brand svg { width: 30px; height: 30px; }
   .brand span { font-size: 19px; }
-  nav { gap: 0; }
-  nav a { padding: 6px 7px; font-size: 14px; }
+  nav { gap: 0; padding: 3px; }
+  .nav-pill { top: 3px; bottom: 3px; }
+  nav a { padding: 7px 10px; font-size: 14px; }
   .page { padding: 32px 16px 16px; }
   .features { padding: 0 16px; }
 }
@@ -124,7 +197,7 @@ footer a:hover { color: var(--gold-text); }
 }
 /* Dark mode: the navy itself also melts into the page color at the bottom, so no edge shows. */
 @media all { /* dark always (Becket, Dec 2); was prefers-color-scheme: dark */
-  .hero { background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%), radial-gradient(1200px 500px at 50% -10%, #24406f 0%, var(--navy) 55%, #0b1630 100%); }
+  .hero { background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%), radial-gradient(1200px 500px at 50% -10%, var(--navy-glow) 0%, var(--navy) 55%, var(--navy-deep) 100%); }
   /* Longer rays (Becket, Nov 20): in dark mode they reach past the navy, behind the cards, then fade.
      Sides and top stay clipped; only the bottom is let through. */
   .hero { overflow: visible; overflow-x: clip; clip-path: inset(0 0 -600px 0); }
@@ -144,6 +217,8 @@ footer a:hover { color: var(--gold-text); }
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
           mask-image: linear-gradient(to bottom, #000, transparent);
 }
+/* On phones the rays stay inside the screen, so the page never scrolls sideways (Dec 15). */
+@media (max-width: 860px) { .page::before { left: 0; right: 0; } }
 
 /* ---------- Home page (Becket, Nov 20) ---------- */
 /* The opening moment: logo, title, words and badge rise in once (pure CSS, so nothing stays hidden if scripts are off).
@@ -162,11 +237,35 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .hero > svg, .hero h1, .hero p, .hero .soon { animation: none; }
 }
 
-/* The QR pop-up for computers (Becket, Nov 20): the App Store badge shows this instead of opening the Mac App Store. */
-.qr-pop { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 20px; background: rgba(8, 14, 30, .72); backdrop-filter: blur(4px); }
-.qr-pop.show { display: grid; }
-.qr-card { position: relative; background: var(--navy); color: var(--on-navy); border: 1px solid var(--gold-bright); border-radius: 22px; padding: 30px 34px 26px; text-align: center; max-width: 340px; }
-.qr-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; line-height: 1.15; margin: 0 0 18px; }
-.qr-card img { width: 220px; height: 220px; border-radius: 12px; display: block; margin: 0 auto; }
-.qr-card p { margin: 16px 0 0; font-size: 15px; color: #C9D2E6; }
-.qr-close { position: absolute; top: 8px; right: 12px; font-size: 26px; line-height: 1; color: #C9D2E6; background: none; border: 0; cursor: pointer; padding: 4px 8px; }
+/* The QR pop-up for computers (Becket, Nov 20): the App Store badge shows this instead of opening the Mac App Store.
+   Dec 15: frosted see-through glass like the app's pop-ups (Glass.tsx: fillOverBlur, edge, shine, shadow),
+   no gold outline. It fades and settles in; the close button is a small round glass button. */
+.qr-pop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+  background: rgba(14, 22, 50, .42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.qr-pop.show { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
+.qr-card { position: relative; color: var(--on-navy); border-radius: 28px; padding: 34px 34px 28px; text-align: center; width: min(360px, 100%);
+  background-color: rgba(44, 61, 114, .55);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 55%);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 60px rgba(0,0,0,.45);
+  -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+  transform: translateY(8px) scale(.96); transition: transform .35s cubic-bezier(.3,.7,.4,1.15); }
+.qr-pop.show .qr-card { transform: none; }
+.qr-card h2 { font-size: 22px; line-height: 1.3; font-weight: 700; margin: 0 auto 22px; max-width: 250px; text-wrap: balance; }
+.qr-card img { width: 212px; height: 212px; box-sizing: content-box; padding: 10px; background: #fff; border-radius: 20px; display: block; margin: 0 auto;
+  box-shadow: 0 10px 26px rgba(0,0,0,.28); }
+.qr-card p { margin: 20px auto 0; font-size: 15px; line-height: 1.5; color: #C9D2E6; max-width: 240px; }
+.qr-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; cursor: pointer; border-radius: 999px;
+  color: var(--on-navy); background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25); transition: background-color .2s ease, transform .12s ease; }
+.qr-close:hover { background-color: rgba(255,255,255,.10); }
+.qr-close:active { transform: scale(.92); }
+.qr-close svg { width: 14px; height: 14px; }
+.qr-card:focus { outline: none; }
+.qr-close:focus-visible { border-radius: 999px; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .qr-pop, .qr-card { transition: none; } .qr-card { transform: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  .qr-pop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(14, 22, 50, .8); }
+  .qr-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); }
+}
